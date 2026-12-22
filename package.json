@@ -1,0 +1,29 @@
+{
+	"name": "ethiopian-date-block",
+	"version": "1.0.0",
+	"description": "WordPress block that shows dates in the Ethiopian calendar.",
+	"author": "Nahom Behailu Geremew",
+	"license": "GPL-2.0-or-later",
+	"private": true,
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Nahombehailu22/ethiopian-date-block.git"
+	},
+	"scripts": {
+		"build": "wp-scripts build --webpack-copy-php",
+		"start": "wp-scripts start --webpack-copy-php",
+		"lint:js": "wp-scripts lint-js src tests/js",
+		"test:js": "wp-scripts test-unit-js --rootDir=. --testMatch=\"**/tests/js/**/*.test.js\"",
+		"plugin-zip": "wp-scripts plugin-zip"
+	},
+	"files": [
+		"build",
+		"includes",
+		"ethiopian-date-block.php",
+		"readme.txt",
+		"LICENSE"
+	],
+	"devDependencies": {
+		"@wordpress/scripts": "^30.0.0"
+	}
+}
