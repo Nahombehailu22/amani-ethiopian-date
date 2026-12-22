@@ -1,0 +1,58 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ethiopian-date-block/today",
+	"version": "1.0.0",
+	"title": "Ethiopian Date",
+	"category": "widgets",
+	"icon": "calendar-alt",
+	"description": "Shows today's date, or a date you choose, in the Ethiopian calendar.",
+	"keywords": [ "ethiopia", "amharic", "calendar", "date", "geez" ],
+	"textdomain": "ethiopian-date-block",
+	"attributes": {
+		"dateSource": {
+			"type": "string",
+			"enum": [ "today", "fixed" ],
+			"default": "today"
+		},
+		"fixedDate": {
+			"type": "string",
+			"default": ""
+		},
+		"language": {
+			"type": "string",
+			"enum": [ "am", "en" ],
+			"default": "am"
+		},
+		"showGregorian": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "left", "center", "right", "wide", "full" ],
+		"color": {
+			"text": true,
+			"background": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true
+		}
+	},
+	"example": {
+		"attributes": {
+			"dateSource": "fixed",
+			"fixedDate": "2023-09-12",
+			"language": "am",
+			"showGregorian": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}
