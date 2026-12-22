@@ -2,7 +2,7 @@
 /**
  * Formatting helpers for the Ethiopian Date block.
  *
- * @package EthiopianDateBlock
+ * @package AmaniEthiopianDate
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @return string[]
  */
-function ethiopian_date_block_month_names_amharic() {
+function amani_ethiopian_date_month_names_amharic() {
 	return array(
 		1  => 'መስከረም',
 		2  => 'ጥቅምት',
@@ -40,21 +40,21 @@ function ethiopian_date_block_month_names_amharic() {
  *
  * @return string[]
  */
-function ethiopian_date_block_month_names_latin() {
+function amani_ethiopian_date_month_names_latin() {
 	return array(
-		1  => _x( 'Meskerem', 'Ethiopian month 1', 'ethiopian-date-block' ),
-		2  => _x( 'Tikimt', 'Ethiopian month 2', 'ethiopian-date-block' ),
-		3  => _x( 'Hidar', 'Ethiopian month 3', 'ethiopian-date-block' ),
-		4  => _x( 'Tahsas', 'Ethiopian month 4', 'ethiopian-date-block' ),
-		5  => _x( 'Tir', 'Ethiopian month 5', 'ethiopian-date-block' ),
-		6  => _x( 'Yekatit', 'Ethiopian month 6', 'ethiopian-date-block' ),
-		7  => _x( 'Megabit', 'Ethiopian month 7', 'ethiopian-date-block' ),
-		8  => _x( 'Miazia', 'Ethiopian month 8', 'ethiopian-date-block' ),
-		9  => _x( 'Ginbot', 'Ethiopian month 9', 'ethiopian-date-block' ),
-		10 => _x( 'Sene', 'Ethiopian month 10', 'ethiopian-date-block' ),
-		11 => _x( 'Hamle', 'Ethiopian month 11', 'ethiopian-date-block' ),
-		12 => _x( 'Nehase', 'Ethiopian month 12', 'ethiopian-date-block' ),
-		13 => _x( 'Pagume', 'Ethiopian month 13', 'ethiopian-date-block' ),
+		1  => _x( 'Meskerem', 'Ethiopian month 1', 'amani-ethiopian-date' ),
+		2  => _x( 'Tikimt', 'Ethiopian month 2', 'amani-ethiopian-date' ),
+		3  => _x( 'Hidar', 'Ethiopian month 3', 'amani-ethiopian-date' ),
+		4  => _x( 'Tahsas', 'Ethiopian month 4', 'amani-ethiopian-date' ),
+		5  => _x( 'Tir', 'Ethiopian month 5', 'amani-ethiopian-date' ),
+		6  => _x( 'Yekatit', 'Ethiopian month 6', 'amani-ethiopian-date' ),
+		7  => _x( 'Megabit', 'Ethiopian month 7', 'amani-ethiopian-date' ),
+		8  => _x( 'Miazia', 'Ethiopian month 8', 'amani-ethiopian-date' ),
+		9  => _x( 'Ginbot', 'Ethiopian month 9', 'amani-ethiopian-date' ),
+		10 => _x( 'Sene', 'Ethiopian month 10', 'amani-ethiopian-date' ),
+		11 => _x( 'Hamle', 'Ethiopian month 11', 'amani-ethiopian-date' ),
+		12 => _x( 'Nehase', 'Ethiopian month 12', 'amani-ethiopian-date' ),
+		13 => _x( 'Pagume', 'Ethiopian month 13', 'amani-ethiopian-date' ),
 	);
 }
 
@@ -67,20 +67,20 @@ function ethiopian_date_block_month_names_latin() {
  * @param string $language  'am' or 'en'.
  * @return string Unescaped text.
  */
-function ethiopian_date_block_format( array $ethiopian, $language ) {
+function amani_ethiopian_date_format( array $ethiopian, $language ) {
 	$month = (int) $ethiopian['month'];
 	$day   = (int) $ethiopian['day'];
 	$year  = (int) $ethiopian['year'];
 
 	if ( 'am' === $language ) {
-		$names = ethiopian_date_block_month_names_amharic();
+		$names = amani_ethiopian_date_month_names_amharic();
 		return sprintf( '%1$s %2$d ቀን %3$d ዓ.ም.', $names[ $month ], $day, $year );
 	}
 
-	$names = ethiopian_date_block_month_names_latin();
+	$names = amani_ethiopian_date_month_names_latin();
 	return sprintf(
 		/* translators: 1: Ethiopian month name, 2: day of month, 3: Ethiopian year. "E.C." means Ethiopian calendar. */
-		__( '%1$s %2$d, %3$d E.C.', 'ethiopian-date-block' ),
+		__( '%1$s %2$d, %3$d E.C.', 'amani-ethiopian-date' ),
 		$names[ $month ],
 		$day,
 		$year
@@ -93,7 +93,7 @@ function ethiopian_date_block_format( array $ethiopian, $language ) {
  * @param array $attributes Raw block attributes.
  * @return array{dateSource:string,fixedDate:string,language:string,showGregorian:bool}
  */
-function ethiopian_date_block_sanitize_attributes( $attributes ) {
+function amani_ethiopian_date_sanitize_attributes( $attributes ) {
 	$attributes = is_array( $attributes ) ? $attributes : array();
 
 	$source = isset( $attributes['dateSource'] ) ? sanitize_key( $attributes['dateSource'] ) : 'today';
@@ -102,7 +102,7 @@ function ethiopian_date_block_sanitize_attributes( $attributes ) {
 
 	return array(
 		'dateSource'    => in_array( $source, array( 'today', 'fixed' ), true ) ? $source : 'today',
-		'fixedDate'     => null !== Ethiopian_Date_Block_Converter::parse_gregorian_string( $fixed ) ? $fixed : '',
+		'fixedDate'     => null !== Amani_Ethiopian_Date_Converter::parse_gregorian_string( $fixed ) ? $fixed : '',
 		'language'      => in_array( $lang, array( 'am', 'en' ), true ) ? $lang : 'am',
 		'showGregorian' => ! empty( $attributes['showGregorian'] ),
 	);
@@ -114,8 +114,8 @@ function ethiopian_date_block_sanitize_attributes( $attributes ) {
  * @param array $attributes Block attributes.
  * @return array{ethiopian:array,ethiopian_text:string,gregorian_text:string,datetime:string,language:string}
  */
-function ethiopian_date_block_get_render_data( $attributes ) {
-	$atts     = ethiopian_date_block_sanitize_attributes( $attributes );
+function amani_ethiopian_date_get_render_data( $attributes ) {
+	$atts     = amani_ethiopian_date_sanitize_attributes( $attributes );
 	$timezone = wp_timezone();
 
 	if ( 'fixed' === $atts['dateSource'] && '' !== $atts['fixedDate'] ) {
@@ -125,7 +125,7 @@ function ethiopian_date_block_get_render_data( $attributes ) {
 		$date = current_datetime();
 	}
 
-	$ethiopian = Ethiopian_Date_Block_Converter::gregorian_to_ethiopian(
+	$ethiopian = Amani_Ethiopian_Date_Converter::gregorian_to_ethiopian(
 		(int) $date->format( 'Y' ),
 		(int) $date->format( 'n' ),
 		(int) $date->format( 'j' )
@@ -133,7 +133,7 @@ function ethiopian_date_block_get_render_data( $attributes ) {
 
 	return array(
 		'ethiopian'      => $ethiopian,
-		'ethiopian_text' => ethiopian_date_block_format( $ethiopian, $atts['language'] ),
+		'ethiopian_text' => amani_ethiopian_date_format( $ethiopian, $atts['language'] ),
 		'gregorian_text' => $atts['showGregorian']
 			? wp_date( get_option( 'date_format', 'F j, Y' ), $date->getTimestamp(), $timezone )
 			: '',
