@@ -1,8 +1,8 @@
 <?php
 /**
- * Tests for Ethiopian_Date_Block_Converter.
+ * Tests for Amani_Ethiopian_Date_Converter.
  *
- * @package EthiopianDateBlock
+ * @package AmaniEthiopianDate
  */
 
 use PHPUnit\Framework\TestCase;
@@ -53,7 +53,7 @@ final class ConverterTest extends TestCase {
 				'month' => $em,
 				'day'   => $ed,
 			),
-			Ethiopian_Date_Block_Converter::gregorian_to_ethiopian( $gy, $gm, $gd )
+			Amani_Ethiopian_Date_Converter::gregorian_to_ethiopian( $gy, $gm, $gd )
 		);
 	}
 
@@ -69,49 +69,49 @@ final class ConverterTest extends TestCase {
 				'month' => $gm,
 				'day'   => $gd,
 			),
-			Ethiopian_Date_Block_Converter::ethiopian_to_gregorian( $ey, $em, $ed )
+			Amani_Ethiopian_Date_Converter::ethiopian_to_gregorian( $ey, $em, $ed )
 		);
 	}
 
 	public function test_12_september_2023_vs_2024() {
-		$y2023 = Ethiopian_Date_Block_Converter::gregorian_to_ethiopian( 2023, 9, 12 );
-		$y2024 = Ethiopian_Date_Block_Converter::gregorian_to_ethiopian( 2024, 9, 12 );
+		$y2023 = Amani_Ethiopian_Date_Converter::gregorian_to_ethiopian( 2023, 9, 12 );
+		$y2024 = Amani_Ethiopian_Date_Converter::gregorian_to_ethiopian( 2024, 9, 12 );
 		$this->assertSame( 1, $y2023['day'], '12 Sep 2023 is New Year after leap year 2015.' );
 		$this->assertSame( 2, $y2024['day'], '12 Sep 2024 is the second day of the year.' );
 	}
 
 	public function test_leap_years() {
 		foreach ( array( 2011, 2015, 2019, 2023 ) as $year ) {
-			$this->assertTrue( Ethiopian_Date_Block_Converter::is_ethiopian_leap_year( $year ), (string) $year );
-			$this->assertSame( 6, Ethiopian_Date_Block_Converter::days_in_ethiopian_month( $year, 13 ) );
-			$this->assertTrue( Ethiopian_Date_Block_Converter::is_valid_ethiopian_date( $year, 13, 6 ) );
+			$this->assertTrue( Amani_Ethiopian_Date_Converter::is_ethiopian_leap_year( $year ), (string) $year );
+			$this->assertSame( 6, Amani_Ethiopian_Date_Converter::days_in_ethiopian_month( $year, 13 ) );
+			$this->assertTrue( Amani_Ethiopian_Date_Converter::is_valid_ethiopian_date( $year, 13, 6 ) );
 		}
 		foreach ( array( 2012, 2013, 2014, 2016, 2017, 2018 ) as $year ) {
-			$this->assertFalse( Ethiopian_Date_Block_Converter::is_ethiopian_leap_year( $year ), (string) $year );
-			$this->assertSame( 5, Ethiopian_Date_Block_Converter::days_in_ethiopian_month( $year, 13 ) );
-			$this->assertFalse( Ethiopian_Date_Block_Converter::is_valid_ethiopian_date( $year, 13, 6 ) );
+			$this->assertFalse( Amani_Ethiopian_Date_Converter::is_ethiopian_leap_year( $year ), (string) $year );
+			$this->assertSame( 5, Amani_Ethiopian_Date_Converter::days_in_ethiopian_month( $year, 13 ) );
+			$this->assertFalse( Amani_Ethiopian_Date_Converter::is_valid_ethiopian_date( $year, 13, 6 ) );
 		}
 	}
 
 	public function test_pagume_6_followed_by_new_year() {
-		$jdn = Ethiopian_Date_Block_Converter::ethiopian_to_jdn( 2015, 13, 6 );
+		$jdn = Amani_Ethiopian_Date_Converter::ethiopian_to_jdn( 2015, 13, 6 );
 		$this->assertSame(
 			array(
 				'year'  => 2016,
 				'month' => 1,
 				'day'   => 1,
 			),
-			Ethiopian_Date_Block_Converter::jdn_to_ethiopian( $jdn + 1 )
+			Amani_Ethiopian_Date_Converter::jdn_to_ethiopian( $jdn + 1 )
 		);
 	}
 
 	public function test_invalid_dates() {
-		$this->assertFalse( Ethiopian_Date_Block_Converter::is_valid_ethiopian_date( 2016, 14, 1 ) );
-		$this->assertFalse( Ethiopian_Date_Block_Converter::is_valid_ethiopian_date( 2016, 1, 31 ) );
-		$this->assertFalse( Ethiopian_Date_Block_Converter::is_valid_ethiopian_date( 2016, 0, 1 ) );
-		$this->assertFalse( Ethiopian_Date_Block_Converter::is_valid_gregorian_date( 2023, 2, 29 ) );
-		$this->assertTrue( Ethiopian_Date_Block_Converter::is_valid_gregorian_date( 2000, 2, 29 ) );
-		$this->assertFalse( Ethiopian_Date_Block_Converter::is_valid_gregorian_date( 1900, 2, 29 ) );
+		$this->assertFalse( Amani_Ethiopian_Date_Converter::is_valid_ethiopian_date( 2016, 14, 1 ) );
+		$this->assertFalse( Amani_Ethiopian_Date_Converter::is_valid_ethiopian_date( 2016, 1, 31 ) );
+		$this->assertFalse( Amani_Ethiopian_Date_Converter::is_valid_ethiopian_date( 2016, 0, 1 ) );
+		$this->assertFalse( Amani_Ethiopian_Date_Converter::is_valid_gregorian_date( 2023, 2, 29 ) );
+		$this->assertTrue( Amani_Ethiopian_Date_Converter::is_valid_gregorian_date( 2000, 2, 29 ) );
+		$this->assertFalse( Amani_Ethiopian_Date_Converter::is_valid_gregorian_date( 1900, 2, 29 ) );
 	}
 
 	public function test_parse_gregorian_string() {
@@ -121,10 +121,10 @@ final class ConverterTest extends TestCase {
 				'month' => 2,
 				'day'   => 29,
 			),
-			Ethiopian_Date_Block_Converter::parse_gregorian_string( '2024-02-29' )
+			Amani_Ethiopian_Date_Converter::parse_gregorian_string( '2024-02-29' )
 		);
 		foreach ( array( '', '2023-02-29', '2023-9-1', '2023-09-01 ', '<script>', null, 20230901 ) as $bad ) {
-			$this->assertNull( Ethiopian_Date_Block_Converter::parse_gregorian_string( $bad ) );
+			$this->assertNull( Amani_Ethiopian_Date_Converter::parse_gregorian_string( $bad ) );
 		}
 	}
 
@@ -133,26 +133,26 @@ final class ConverterTest extends TestCase {
 	 * Ethiopian date, and follows the previous day without gaps.
 	 */
 	public function test_round_trip_1900_to_2100() {
-		$start  = Ethiopian_Date_Block_Converter::gregorian_to_jdn( 1900, 1, 1 );
-		$end    = Ethiopian_Date_Block_Converter::gregorian_to_jdn( 2100, 12, 31 );
+		$start  = Amani_Ethiopian_Date_Converter::gregorian_to_jdn( 1900, 1, 1 );
+		$end    = Amani_Ethiopian_Date_Converter::gregorian_to_jdn( 2100, 12, 31 );
 		$prev   = null;
 		$checks = 0;
 
 		for ( $jdn = $start; $jdn <= $end; $jdn++ ) {
-			$g = Ethiopian_Date_Block_Converter::jdn_to_gregorian( $jdn );
-			$e = Ethiopian_Date_Block_Converter::gregorian_to_ethiopian( $g['year'], $g['month'], $g['day'] );
+			$g = Amani_Ethiopian_Date_Converter::jdn_to_gregorian( $jdn );
+			$e = Amani_Ethiopian_Date_Converter::gregorian_to_ethiopian( $g['year'], $g['month'], $g['day'] );
 
-			if ( Ethiopian_Date_Block_Converter::ethiopian_to_gregorian( $e['year'], $e['month'], $e['day'] ) !== $g ) {
+			if ( Amani_Ethiopian_Date_Converter::ethiopian_to_gregorian( $e['year'], $e['month'], $e['day'] ) !== $g ) {
 				$this->fail( "Round trip failed at JDN $jdn" );
 			}
-			if ( ! Ethiopian_Date_Block_Converter::is_valid_ethiopian_date( $e['year'], $e['month'], $e['day'] ) ) {
+			if ( ! Amani_Ethiopian_Date_Converter::is_valid_ethiopian_date( $e['year'], $e['month'], $e['day'] ) ) {
 				$this->fail( "Invalid Ethiopian date at JDN $jdn" );
 			}
 			if ( null !== $prev ) {
 				$next_day   = $e['year'] === $prev['year'] && $e['month'] === $prev['month'] && $e['day'] === $prev['day'] + 1;
 				$next_month = $e['year'] === $prev['year'] && $e['month'] === $prev['month'] + 1 && 1 === $e['day'] && 30 === $prev['day'];
 				$next_year  = $e['year'] === $prev['year'] + 1 && 1 === $e['month'] && 1 === $e['day'] && 13 === $prev['month']
-					&& Ethiopian_Date_Block_Converter::days_in_ethiopian_month( $prev['year'], 13 ) === $prev['day'];
+					&& Amani_Ethiopian_Date_Converter::days_in_ethiopian_month( $prev['year'], 13 ) === $prev['day'];
 				if ( ! ( $next_day || $next_month || $next_year ) ) {
 					$this->fail( "Discontinuity at JDN $jdn" );
 				}
@@ -175,7 +175,7 @@ final class ConverterTest extends TestCase {
 			foreach ( array( array( 1, 1 ), array( 2, 28 ), array( 3, 1 ), array( 9, 11 ), array( 12, 31 ) ) as $md ) {
 				$this->assertSame(
 					gregoriantojd( $md[0], $md[1], $year ),
-					Ethiopian_Date_Block_Converter::gregorian_to_jdn( $year, $md[0], $md[1] )
+					Amani_Ethiopian_Date_Converter::gregorian_to_jdn( $year, $md[0], $md[1] )
 				);
 			}
 		}
