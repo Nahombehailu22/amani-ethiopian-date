@@ -26,22 +26,22 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Date', 'ethiopian-date-block' ) }>
+				<PanelBody title={ __( 'Date', 'amani-ethiopian-date' ) }>
 					<RadioControl
-						label={ __( 'Date to show', 'ethiopian-date-block' ) }
+						label={ __( 'Date to show', 'amani-ethiopian-date' ) }
 						selected={ dateSource }
 						options={ [
 							{
 								label: __(
 									'Today (site timezone)',
-									'ethiopian-date-block'
+									'amani-ethiopian-date'
 								),
 								value: 'today',
 							},
 							{
 								label: __(
 									'A fixed date',
-									'ethiopian-date-block'
+									'amani-ethiopian-date'
 								),
 								value: 'fixed',
 							},
@@ -68,29 +68,29 @@ export default function Edit( { attributes, setAttributes } ) {
 								{ label ||
 									__(
 										'Pick a Gregorian date.',
-										'ethiopian-date-block'
+										'amani-ethiopian-date'
 									) }
 							</p>
 						</>
 					) }
 				</PanelBody>
-				<PanelBody title={ __( 'Display', 'ethiopian-date-block' ) }>
+				<PanelBody title={ __( 'Display', 'amani-ethiopian-date' ) }>
 					<SelectControl
 						__nextHasNoMarginBottom
-						label={ __( 'Month names', 'ethiopian-date-block' ) }
+						label={ __( 'Month names', 'amani-ethiopian-date' ) }
 						value={ language }
 						options={ [
 							{
 								label: __(
 									'Amharic (Ge’ez script)',
-									'ethiopian-date-block'
+									'amani-ethiopian-date'
 								),
 								value: 'am',
 							},
 							{
 								label: __(
 									'English (transliterated)',
-									'ethiopian-date-block'
+									'amani-ethiopian-date'
 								),
 								value: 'en',
 							},
@@ -103,7 +103,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						__nextHasNoMarginBottom
 						label={ __(
 							'Also show the Gregorian date',
-							'ethiopian-date-block'
+							'amani-ethiopian-date'
 						) }
 						checked={ showGregorian }
 						onChange={ ( value ) =>
@@ -114,7 +114,7 @@ export default function Edit( { attributes, setAttributes } ) {
 			</InspectorControls>
 			<div { ...blockProps }>
 				<ServerSideRender
-					block="ethiopian-date-block/today"
+					block="amani-ethiopian-date/today"
 					attributes={ attributes }
 				/>
 			</div>

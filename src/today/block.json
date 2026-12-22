@@ -1,14 +1,14 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "ethiopian-date-block/today",
+	"name": "amani-ethiopian-date/today",
 	"version": "1.0.0",
 	"title": "Ethiopian Date",
 	"category": "widgets",
 	"icon": "calendar-alt",
 	"description": "Shows today's date, or a date you choose, in the Ethiopian calendar.",
 	"keywords": [ "ethiopia", "amharic", "calendar", "date", "geez" ],
-	"textdomain": "ethiopian-date-block",
+	"textdomain": "amani-ethiopian-date",
 	"attributes": {
 		"dateSource": {
 			"type": "string",

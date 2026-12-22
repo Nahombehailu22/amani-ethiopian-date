@@ -1,7 +1,7 @@
 /**
  * Gregorian -> Ethiopian conversion for the editor preview label.
  *
- * Mirrors includes/class-ethiopian-date-block-converter.php (Julian Day Number
+ * Mirrors includes/class-amani-ethiopian-date-converter.php (Julian Day Number
  * method). The front end is rendered in PHP; this is only used in the editor.
  */
 
