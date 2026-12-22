@@ -1,5 +1,5 @@
 {
-	"name": "ethiopian-date-block",
+	"name": "amani-ethiopian-date",
 	"version": "1.0.0",
 	"description": "WordPress block that shows dates in the Ethiopian calendar.",
 	"author": "Nahom Behailu Geremew",
@@ -7,7 +7,7 @@
 	"private": true,
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/Nahombehailu22/ethiopian-date-block.git"
+		"url": "https://github.com/Nahombehailu22/amani-ethiopian-date.git"
 	},
 	"scripts": {
 		"build": "wp-scripts build --webpack-copy-php",
@@ -19,7 +19,7 @@
 	"files": [
 		"build",
 		"includes",
-		"ethiopian-date-block.php",
+		"amani-ethiopian-date.php",
 		"readme.txt",
 		"LICENSE"
 	],

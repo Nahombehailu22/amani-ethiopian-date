@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<ruleset name="Ethiopian Date Block">
-	<description>WordPress Coding Standards for Ethiopian Date Block.</description>
+<ruleset name="Amani Ethiopian Date">
+	<description>WordPress Coding Standards for Amani Ethiopian Date.</description>
 
 	<file>.</file>
 	<exclude-pattern>/vendor/*</exclude-pattern>
@@ -19,7 +19,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="ethiopian-date-block"/>
+				<element value="amani-ethiopian-date"/>
 			</property>
 		</properties>
 	</rule>
@@ -27,8 +27,8 @@
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
 			<property name="prefixes" type="array">
-				<element value="ethiopian_date_block"/>
-				<element value="Ethiopian_Date_Block"/>
+				<element value="amani_ethiopian_date"/>
+				<element value="Amani_Ethiopian_Date"/>
 			</property>
 		</properties>
 	</rule>

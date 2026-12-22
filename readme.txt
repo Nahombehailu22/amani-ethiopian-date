@@ -1,4 +1,4 @@
-=== Ethiopian Date Block ===
+=== Amani Ethiopian Date ===
 Contributors: nahombehailu22
 Tags: ethiopian calendar, amharic, ethiopia, date, block
 Requires at least: 6.3
@@ -12,7 +12,7 @@ Show today's date, or any date, in the Ethiopian calendar with Amharic (Ge'ez sc
 
 == Description ==
 
-Ethiopian Date Block adds one block, **Ethiopian Date**, to the block editor. It shows a date in the Ethiopian calendar, for example:
+Amani Ethiopian Date adds one block, **Ethiopian Date**, to the block editor. It shows a date in the Ethiopian calendar, for example:
 
 * ታኅሣሥ 13 ቀን 2019 ዓ.ም.
 * Tahsas 13, 2019 E.C.
@@ -33,12 +33,12 @@ How it works:
 
 = Source code =
 
-The editor script in `build/` is compiled from the unminified source in `src/`, which ships with the plugin. To rebuild it, run `npm install` and `npm run build` (uses @wordpress/scripts). Development, tests and issues: https://github.com/Nahombehailu22/ethiopian-date-block
+The editor script in `build/` is compiled from the unminified source in `src/`, which ships with the plugin. To rebuild it, run `npm install` and `npm run build` (uses @wordpress/scripts). Development, tests and issues: https://github.com/Nahombehailu22/amani-ethiopian-date
 
 == Installation ==
 
-1. In your WordPress admin, go to Plugins > Add New, search for "Ethiopian Date Block", then install and activate it.
-2. Or upload the `ethiopian-date-block` folder to `/wp-content/plugins/` and activate it on the Plugins screen.
+1. In your WordPress admin, go to Plugins > Add New, search for "Amani Ethiopian Date", then install and activate it.
+2. Or upload the `amani-ethiopian-date` folder to `/wp-content/plugins/` and activate it on the Plugins screen.
 3. In the block editor, add the **Ethiopian Date** block and choose its settings in the sidebar.
 
 == Frequently Asked Questions ==
@@ -65,7 +65,7 @@ No. It makes no external requests and collects no data.
 
 = Can I translate the English month names? =
 
-Yes. All interface strings and the Latin month names are translatable with the text domain `ethiopian-date-block`.
+Yes. All interface strings and the Latin month names are translatable with the text domain `amani-ethiopian-date`.
 
 == Screenshots ==
 

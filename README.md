@@ -1,4 +1,4 @@
-# Ethiopian Date Block
+# Amani Ethiopian Date
 
 A WordPress block that shows today's date, or a date you pick, in the Ethiopian calendar, with Amharic (Ge'ez script) or English month names.
 
@@ -7,9 +7,9 @@ A WordPress block that shows today's date, or a date you pick, in the Ethiopian 
 Tahsas 13, 2019 E.C.
 ```
 
-- Dynamic block `ethiopian-date-block/today`, rendered in PHP (`render.php`). No front-end JavaScript.
+- Dynamic block `amani-ethiopian-date/today`, rendered in PHP (`render.php`). No front-end JavaScript.
 - Attributes: date source (today in the site timezone, or a fixed Gregorian date), month-name language (`am` / `en`), and an option to also show the Gregorian date.
-- Conversion through the Julian Day Number in a pure PHP class (`includes/class-ethiopian-date-block-converter.php`), with Ethiopian leap years (Pagume has 6 days when the year mod 4 is 3).
+- Conversion through the Julian Day Number in a pure PHP class (`includes/class-amani-ethiopian-date-converter.php`), with Ethiopian leap years (Pagume has 6 days when the year mod 4 is 3).
 - Requires WordPress 6.3+ and PHP 7.4+. License: GPLv2 or later.
 
 ## Development
@@ -30,7 +30,7 @@ The PHPUnit bootstrap (`tests/php/bootstrap.php`) loads only the converter class
 ## Layout
 
 ```
-ethiopian-date-block.php      Plugin header and block registration
+amani-ethiopian-date.php      Plugin header and block registration
 includes/                     Converter class and formatting helpers
 src/today/                    block.json, render.php, editor script, JS converter
 build/today/                  Built block (committed, registered by the plugin)
